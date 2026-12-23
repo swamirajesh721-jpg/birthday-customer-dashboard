@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise | Customer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <h1>Birthday Surprise 🎂</h1>
+        <p>Create a beautiful birthday surprise for someone special.</p>
+
+        <section class="auth-card">
+
+            <h2>Welcome!</h2>
+            <p>Create your account or log in to continue.</p>
+
+            <!-- Registration Form -->
+            <form id="signupForm">
+
+                <h3>Create Account</h3>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <div class="separator">OR</div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+
+                <h3>Customer Login</h3>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p id="authMessage"></p>
+
+        </section>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
