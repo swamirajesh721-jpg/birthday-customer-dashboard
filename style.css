@@ -108,3 +108,159 @@ body {
 #authMessage {
     margin-top: 20px;
 }
+
+/* =====================================
+   CUSTOMER DASHBOARD RESPONSIVE LAYOUT
+===================================== */
+
+.upload-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 25px auto;
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+.upload-section h2 {
+    margin-bottom: 12px;
+}
+
+.upload-section p {
+    margin-bottom: 12px;
+}
+
+.upload-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.upload-section input[type="file"] {
+    max-width: 100%;
+}
+
+#photoPreview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: flex-start;
+}
+
+#photoPreview > div {
+    width: 140px;
+}
+
+#photoPreview img {
+    width: 140px !important;
+    height: 140px !important;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+#photoPreview button {
+    width: 100%;
+    padding: 9px;
+    border: none;
+    border-radius: 8px;
+    background: #a879ed;
+    color: white;
+    cursor: pointer;
+}
+
+#songPlayer {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+    .upload-section {
+        padding: 16px;
+        margin: 18px auto;
+    }
+
+    #photoPreview {
+        justify-content: center;
+    }
+
+    #photoPreview > div {
+        width: 125px;
+    }
+
+    #photoPreview img {
+        width: 125px !important;
+        height: 125px !important;
+    }
+}
+
+/* =====================================
+   FINAL DASHBOARD LAYOUT FIX
+===================================== */
+
+body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Main birthday settings area */
+main.container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 900px;
+    margin: 20px auto !important;
+    box-sizing: border-box;
+}
+
+/* All upload and preview sections */
+.upload-section {
+    display: block !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    margin: 20px auto !important;
+    box-sizing: border-box;
+}
+
+/* Photo preview gallery */
+#photoPreview {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+/* Mobile layout */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 10px !important;
+    }
+
+    main.container,
+    .upload-section {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 12px auto !important;
+    }
+
+    .auth-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    #photoPreview {
+        justify-content: center;
+    }
+
+    #songPlayer {
+        max-width: 100%;
+    }
+}
