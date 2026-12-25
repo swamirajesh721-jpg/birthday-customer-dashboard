@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Birthday Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <section class="auth-card">
+            <h1>🎂 My Birthday Dashboard</h1>
+
+            <p id="welcomeMessage">
+                Welcome to your birthday dashboard!
+            </p>
+
+            
+<h2>Customize Your Birthday Website 🎨</h2>
+
+<form id="birthdaySettingsForm">
+
+    <label for="recipientName">Birthday Person's Name</label>
+    <input
+        type="text"
+        id="recipientName"
+        placeholder="Enter birthday person's name"
+        required
+    >
+
+    <label for="birthdayPassword">Birthday Website Password</label>
+    <input
+        type="password"
+        id="birthdayPassword"
+        placeholder="Create a birthday password"
+        minlength="8"
+        required
+    >
+
+    <button type="submit">Save Birthday Details</button>
+
+</form>
+
+<p id="settingsMessage"></p>
+
+
+            <button id="logoutButton">Logout</button>
+        </section>
+    </main>
+
+    <section class="upload-section">
+    <h2>Upload Birthday Photos</h2>
+    <p>Select up to five photos for your birthday website.</p>
+
+    <form id="photoUploadForm">
+        <label>Photo 1</label>
+        <input type="file" id="photo1" accept="image/jpeg,image/png,image/webp">
+
+        <label>Photo 2</label>
+        <input type="file" id="photo2" accept="image/jpeg,image/png,image/webp">
+
+        <label>Photo 3</label>
+        <input type="file" id="photo3" accept="image/jpeg,image/png,image/webp">
+
+        <label>Photo 4</label>
+        <input type="file" id="photo4" accept="image/jpeg,image/png,image/webp">
+
+        <label>Photo 5</label>
+        <input type="file" id="photo5" accept="image/jpeg,image/png,image/webp">
+
+        <button type="submit">Upload Photos</button>
+        <p id="photoStatus"></p>
+    </form>
+</section>
+
+<section class="upload-section">
+    <h2>Upload Your Birthday Song</h2>
+    <p>Upload your personal birthday song (MP3 only).</p>
+
+    <form id="songUploadForm">
+        <input
+            type="file"
+            id="songFile"
+            accept="audio/mpeg"
+        >
+
+        <button type="submit">Upload Song</button>
+        <p id="songStatus"></p>
+    </form>
+</section>
+
+<!-- CUSTOMER MEDIA PREVIEW -->
+
+<section class="upload-section">
+    <h2>Your Uploaded Birthday Photos 🖼️</h2>
+
+    <div id="photoPreview"
+         style="display:flex; flex-wrap:wrap; gap:12px;">
+    </div>
+
+    <p id="photoPreviewStatus"></p>
+</section>
+
+<section class="upload-section">
+    <h2>Your Uploaded Birthday Song 🎵</h2>
+
+    <div id="songPreview">
+        <p id="songPreviewStatus">Your song preview will appear here.</p>
+        <audio id="songPlayer" controls style="width:100%; display:none;">
+        </audio>
+    </div>
+</section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
+
