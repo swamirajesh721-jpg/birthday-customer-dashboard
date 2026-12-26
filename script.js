@@ -506,3 +506,106 @@ if (document.getElementById("photoPreview")) {
 }
 
 
+// =====================================
+// CUSTOMER WEBSITE ACCESS TOKEN
+// =====================================
+
+const generateTokenButton =
+    document.getElementById("generateTokenButton");
+
+if (generateTokenButton) {
+    generateTokenButton.addEventListener("click", async function () {
+        const status = document.getElementById("tokenStatus");
+        const result = document.getElementById("tokenResult");
+        const tokenInput = document.getElementById("websiteToken");
+
+        generateTokenButton.disabled = true;
+        status.textContent = "Generating your secure website token...";
+
+        try {
+            const { data: authData, error: authError } =
+                await supabaseClient.auth.getUser();
+
+            if (authError || !authData.user) {
+                throw new Error("Please log in again.");
+            }
+
+            // Generate a random, private access token.
+            const randomBytes = crypto.getRandomValues(
+                new Uint8Array(32)
+            );
+
+            const token = Array.from(randomBytes)
+                .map(byte => byte.toString(16).padStart(2, "0"))
+                .join("");
+
+            // Store only its SHA-256 hash.
+            const hashBuffer = await crypto.subtle.digest(
+                "SHA-256",
+                new TextEncoder().encode(token)
+            );
+
+            const tokenHash = Array.from(new Uint8Array(hashBuffer))
+                .map(byte => byte.toString(16).padStart(2, "0"))
+                .join("");
+
+            const user = authData.user;
+
+            // Revoke previous active tokens for this customer.
+            const { error: revokeError } = await supabaseClient
+                .from("customer_site_tokens")
+                .update({ revoked_at: new Date().toISOString() })
+                .eq("user_id", user.id)
+                .is("revoked_at", null);
+
+            if (revokeError) throw revokeError;
+
+            // Save the new token hash.
+            const { error: insertError } = await supabaseClient
+                .from("customer_site_tokens")
+                .insert({
+                    user_id: user.id,
+                    token_hash: tokenHash
+                });
+
+            if (insertError) throw insertError;
+
+            tokenInput.value = token;
+            result.hidden = false;
+
+            status.textContent =
+                "Your website token was generated successfully!";
+
+        } catch (error) {
+            status.textContent = "Error: " + error.message;
+        } finally {
+            generateTokenButton.disabled = false;
+        }
+    });
+}
+
+
+// =====================================
+// COPY WEBSITE ACCESS TOKEN
+// =====================================
+
+const copyTokenButton =
+    document.getElementById("copyTokenButton");
+
+if (copyTokenButton) {
+    copyTokenButton.addEventListener("click", async function () {
+        const tokenInput = document.getElementById("websiteToken");
+        const status = document.getElementById("tokenStatus");
+
+        try {
+            await navigator.clipboard.writeText(tokenInput.value);
+            status.textContent = "Token copied successfully!";
+        } catch (error) {
+            status.textContent =
+                "Copy failed. Please copy the token manually.";
+        }
+    });
+}
+
+
+
