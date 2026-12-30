@@ -187,13 +187,52 @@ if (birthdaySettingsForm) {
             return;
         }
 
-        const { error } = await supabaseClient
-            .from("customer_settings")
-            .update({
-                recipient_name: recipientName,
-                updated_at: new Date().toISOString()
-            })
-            .eq("user_id", userData.user.id);
+        const birthdayPassword =
+    document.getElementById("birthdayPassword").value;
+
+if (!birthdayPassword) {
+    message.textContent = "Please enter a birthday password.";
+    return;
+}
+
+const salt = crypto.getRandomValues(new Uint8Array(16));
+
+const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(birthdayPassword),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+);
+
+const hashBuffer = await crypto.subtle.deriveBits(
+    {
+        name: "PBKDF2",
+        salt: salt,
+        iterations: 310000,
+        hash: "SHA-256"
+    },
+    key,
+    256
+);
+
+const toHex = bytes =>
+    Array.from(bytes).map(b =>
+        b.toString(16).padStart(2, "0")
+    ).join("");
+
+const passwordHash =
+    "pbkdf2$310000$" + toHex(salt) + "$" +
+    toHex(new Uint8Array(hashBuffer));
+
+const { error } = await supabaseClient
+    .from("customer_settings")
+    .update({
+        recipient_name: recipientName,
+        password_hash: passwordHash,
+        updated_at: new Date().toISOString()
+    })
+    .eq("user_id", userData.user.id);
 
         if (error) {
             message.textContent = "Error saving: " + error.message;
